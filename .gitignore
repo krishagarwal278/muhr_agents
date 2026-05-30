@@ -1,0 +1,4 @@
+.env
+.cursor
+# Upstream platform (clone locally; do not commit)
+third_party/kagenti/

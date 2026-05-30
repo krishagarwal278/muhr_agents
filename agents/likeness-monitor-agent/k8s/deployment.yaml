@@ -1,0 +1,44 @@
+# Adjust image and chart/operator versions against current Kagenti docs:
+# https://github.com/kagenti/kagenti
+# https://github.com/kagenti/kagenti-operator
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: likeness-monitor-agent
+  namespace: agents
+  labels:
+    app.kubernetes.io/name: likeness-monitor-agent
+    kagenti.io/type: agent
+    protocol.kagenti.io/a2a: ""
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: likeness-monitor-agent
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: likeness-monitor-agent
+        kagenti.io/type: agent
+        protocol.kagenti.io/a2a: ""
+    spec:
+      containers:
+        - name: agent
+          # Replace with your registry, e.g. ghcr.io/krishagarwal278/likeness-monitor-agent:0.1.0
+          image: likeness-monitor-agent:0.1.0
+          # Use Never when loading the image into kind (`kind load docker-image ...`).
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /.well-known/agent.json
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /.well-known/agent.json
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20

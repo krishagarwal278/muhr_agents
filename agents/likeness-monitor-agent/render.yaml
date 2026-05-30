@@ -1,0 +1,15 @@
+# https://render.com/docs/blueprint-spec
+# In Render: set repo root / service root to agents/likeness-monitor-agent, or merge into your blueprint.
+services:
+  - type: web
+    name: likeness-monitor-agent
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /.well-known/agent.json
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

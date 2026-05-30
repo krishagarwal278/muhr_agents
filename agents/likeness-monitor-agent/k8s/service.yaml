@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: likeness-monitor-agent
+  namespace: agents
+  labels:
+    app.kubernetes.io/name: likeness-monitor-agent
+    kagenti.io/type: agent
+    protocol.kagenti.io/a2a: ""
+spec:
+  selector:
+    app.kubernetes.io/name: likeness-monitor-agent
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
